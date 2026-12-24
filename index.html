@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BalasCepat AI</title>
+  <meta name="description" content="AI auto-reply WhatsApp dan Instagram untuk UMKM." />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#f8fafc; color:#0f172a; line-height:1.5; }
+    header { background:#0f766e; color:#fff; padding:16px; text-align:center; font-weight:700; font-size:18px; }
+    main { max-width:520px; margin:0 auto; padding:16px; }
+    .card { background:#fff; border-radius:14px; padding:18px; margin-bottom:14px; box-shadow:0 4px 16px rgba(0,0,0,.06); }
+    h1 { font-size:20px; margin:0 0 8px; }
+    h2 { font-size:16px; margin:0 0 8px; }
+    p { color:#64748b; margin:0 0 10px; font-size:14px; }
+    input, textarea, button { width:100%; padding:12px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:10px; font-size:15px; box-sizing:border-box; }
+    button { background:#0f766e; color:#fff; border:none; font-weight:600; }
+    .chat { background:#f1f5f9; border-radius:10px; padding:10px; height:140px; overflow-y:auto; margin-bottom:10px; font-size:14px; }
+    .u { text-align:right; margin-bottom:6px; }
+    .b { color:#115e59; margin-bottom:6px; }
+  </style>
+</head>
+<body>
+  <header>BalasCepat AI</header>
+  <main>
+    <div class="card">
+      <h1>Chat WA/IG dibalas &lt;1 menit, lead tidak hilang.</h1>
+      <p>Setup AI + follow-up untuk UMKM dalam 7 hari. Tanpa ganti nomor.</p>
+    </div>
+
+    <div class="card">
+      <h2>Demo Bot (Offline)</h2>
+      <div id="chat" class="chat"></div>
+      <input id="q" type="text" maxlength="200" placeholder="Coba tulis: harga / jam buka / cara order" />
+      <button onclick="kirim()">Kirim</button>
+    </div>
+
+    <div class="card">
+      <h2>Minta Demo / Pilot</h2>
+      <input id="nama" type="text" maxlength="60" placeholder="Nama bisnis" />
+      <input id="wa" type="tel" maxlength="20" placeholder="Nomor WhatsApp (08xxx)" />
+      <textarea id="note" maxlength="200" placeholder="Kebutuhan singkat"></textarea>
+      <button onclick="kirimWA()">Hubungi via WhatsApp</button>
+    </div>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    }
+
+    var FAQ = [
+      { k:['harga','biaya','tarif'], a:'Paket mulai Rp750rb setup. Bisa pilot 7 hari dulu.' },
+      { k:['jam','buka','tutup'], a:'Bot aktif 24 jam. Admin manusia di jam kerja.' },
+      { k:['order','pesan','beli','cara'], a:'Isi form di bawah, kami bantu setup 3-7 hari kerja.' }
+    ];
+
+    function balas(t) {
+      var s = t.toLowerCase();
+      for (var i=0; i<FAQ.length; i++) {
+        for (var j=0; j<FAQ[i].k.length; j++) {
+          if (s.indexOf(FAQ[i].k[j]) !== -1) return FAQ[i].a;
+        }
+      }
+      return 'Terima kasih, saya sambungkan ke admin. Silakan isi form di bawah.';
+    }
+
+    function kirim() {
+      var el = document.getElementById('q');
+      var t = (el.value || '').trim().slice(0,200);
+      if (!t) return;
+      var c = document.getElementById('chat');
+      c.innerHTML += '<div class="u">Anda: ' + t.replace(/</g,'&lt;') + '</div>';
+      c.innerHTML += '<div class="b">Bot: ' + balas(t) + '</div>';
+      el.value = '';
+      c.scrollTop = c.scrollHeight;
+    }
+
+    function kirimWA() {
+      var n = (document.getElementById('nama').value || '').trim();
+      var w = (document.getElementById('wa').value || '').replace(/[^0-9]/g,'');
+      var x = (document.getElementById('note').value || '').trim();
+      if (!n || w.length < 9) { alert('Isi nama bisnis dan nomor WA yang valid.'); return; }
+      var pesan = 'Halo BalasCepat, saya ' + n + '. WA: ' + w + '. Kebutuhan: ' + (x || '-');
+      window.open('https://wa.me/6281234567890?text=' + encodeURIComponent(pesan), '_blank');
+    }
+  </script>
+</body>
+</html>
