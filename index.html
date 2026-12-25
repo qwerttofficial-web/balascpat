@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>BalasCepat AI</title>
-  <meta name="description" content="AI auto-reply WhatsApp dan Instagram untuk UMKM." />
+  <title>BalasCepat AI — Auto-reply WA/IG untuk UMKM</title>
+  <meta name="description" content="AI auto-reply WhatsApp dan Instagram untuk UMKM. Balas cepat <1 menit, follow-up otomatis, alih ke admin manusia." />
   <meta name="theme-color" content="#0f766e" />
   <meta name="referrer" content="no-referrer" />
   <link rel="manifest" href="./manifest.json" />
@@ -13,32 +13,146 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header>BalasCepat AI</header>
+  <header>
+    <span>BalasCepat AI</span>
+    <nav class="nav">
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
   <main>
-    <section class="card">
+    <!-- 1. HERO + TOMBOL COBA DEMO LANGSUNG TERLIHAT -->
+    <section class="card hero">
+      <span class="price-badge">Pilot 7 Hari • Mulai Rp750rb</span>
       <h1>Chat WA/IG dibalas &lt;1 menit, lead tidak hilang.</h1>
-      <p>Setup AI + follow-up untuk UMKM dalam 7 hari. Tanpa ganti nomor.</p>
+      <p>AI customer service + follow-up otomatis untuk UMKM. Tanpa ganti nomor, aktif 24 jam, bisa alih ke admin manusia.</p>
+      <a class="btn btn-accent" href="#demo">Coba Demo</a>
     </section>
 
-    <section class="card">
-      <h2>Demo Bot (Offline)</h2>
-      <div id="chat" class="chat" aria-live="polite"></div>
-      <label class="sr-only" for="q">Pertanyaan</label>
-      <input id="q" type="text" maxlength="200" placeholder="Coba tulis: harga / jam buka / cara order" autocomplete="off" />
-      <button id="btnKirim" type="button">Kirim</button>
+    <!-- 2. DEMO SIMULASI ALA WHATSAPP -->
+    <section class="card" id="demo">
+      <h2>Demo Simulasi AI</h2>
+      <p>Coba tekan tombol pertanyaan di bawah atau ketik sendiri. Ini simulasi interaktif—bukan bot yang menjawab data pribadi.</p>
+      <div id="chat" class="chat" aria-live="polite">
+        <div class="bubble bot">Halo! Saya asisten BalasCepat. Tanya soal harga, jam buka, atau cara order ya.</div>
+      </div>
+
+      <div class="chips">
+        <button class="chip" type="button" data-q="Harga berapa?">Harga berapa?</button>
+        <button class="chip" type="button" data-q="Masih buka?">Masih buka?</button>
+        <button class="chip" type="button" data-q="Cara order gimana?">Cara order gimana?</button>
+      </div>
+
+      <label for="q">Tulis pertanyaan</label>
+      <input id="q" type="text" maxlength="200" placeholder="Contoh: berapa harganya?" autocomplete="off" />
+      <button id="btnKirim" class="btn btn-brand" type="button">Kirim</button>
     </section>
 
+    <!-- 3. CARA KERJA 3 LANGKAH + 7 HARI -->
+    <section class="card" id="cara-kerja">
+      <h2>Cara Kerja</h2>
+      <ol>
+        <li><strong>Konsultasi & kirim FAQ</strong> — kamu kirim daftar harga, jam buka, cara order, dan aturan balas.</li>
+        <li><strong>Kami pasang & latih bot</strong> — sambungkan ke WhatsApp/IG bisnis, uji 20 skenario utama.</li>
+        <li><strong>Pilot 7 hari</strong> — pantau balasan, perbaiki, lalu lanjut ke operasional bulanan bila cocok.</li>
+      </ol>
+      <h3>Yang terjadi selama 7 hari pilot</h3>
+      <ul>
+        <li>Hari 1–2: pengumpulan FAQ & pengaturan alur eskalasi ke admin.</li>
+        <li>Hari 3–5: uji coba balasan & perbaikan skenario.</li>
+        <li>Hari 6–7: evaluasi hasil, laporan chat masuk/terjawab, dan keputusan lanjut.</li>
+      </ul>
+    </section>
+
+    <!-- 4. FITUR & MANFAAT -->
     <section class="card">
-      <h2>Minta Demo / Pilot</h2>
-      <label class="sr-only" for="nama">Nama bisnis</label>
-      <input id="nama" type="text" maxlength="60" placeholder="Nama bisnis" autocomplete="organization" />
-      <label class="sr-only" for="wa">Nomor WhatsApp</label>
-      <input id="wa" type="tel" maxlength="20" placeholder="Nomor WhatsApp (08xxx)" inputmode="numeric" autocomplete="tel" />
-      <label class="sr-only" for="note">Kebutuhan singkat</label>
-      <textarea id="note" maxlength="200" placeholder="Kebutuhan singkat"></textarea>
-      <button id="btnWA" type="button">Hubungi via WhatsApp</button>
+      <h2>Fitur & Manfaat</h2>
+      <ul>
+        <li>Balas otomatis 24 jam berdasarkan FAQ bisnis Anda.</li>
+        <li>Follow-up otomatis (pengingat 1–3–7 hari untuk lead yang belum closing).</li>
+        <li>Alih ke admin manusia saat pertanyaan di luar FAQ atau pelanggan minta.</li>
+        <li>Laporan ringkas: chat masuk, pertanyaan populer, lead baru.</li>
+      </ul>
+      <h3>Cocok untuk usaha</h3>
+      <p>Klinik, salon, toko online, kursus, properti, bengkel, catering, dan UMKM lain yang menerima banyak chat per hari.</p>
+    </section>
+
+    <!-- 5. HARGA -->
+    <section class="card" id="harga">
+      <h2>Harga</h2>
+      <span class="price-badge">Mulai dari Rp750.000</span>
+      <ul>
+        <li><strong>Starter</strong> — Rp750rb setup, FAQ utama + handover ke admin.</li>
+        <li><strong>Pro</strong> — Rp1,5jt setup, follow-up otomatis + laporan harian.</li>
+        <li><strong>Pilot 7 hari</strong> — DP 50% di awal, sisanya setelah evaluasi.</li>
+      </ul>
+      <p>Biaya API pihak ketiga (jika ada) bisa memakai akun klien sendiri agar transparan dan aman.</p>
+    </section>
+
+    <!-- 6. BUKTI / PILOT (jujur, tanpa testimoni palsu) -->
+    <section class="card">
+      <h2>Bukti & Uji Coba</h2>
+      <p>Kami belum menampilkan testimoni palsu. Untuk 3 UMKM pertama, tersedia <strong>pilot 7 hari dengan pendampingan langsung</strong>—hasil evaluasi bisa dijadikan studi kasus resmi (dengan izin Anda).</p>
+      <p>Contoh sebelum-sesudah: dulu chat menumpuk dan lead hilang; setelah bot aktif, pertanyaan umum dijawab &lt;1 menit dan hanya lead serius yang diteruskan ke admin.</p>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="card" id="faq">
+      <h2>FAQ</h2>
+
+      <div class="faq-item">
+        <p class="faq-q">Apakah pakai API resmi?</p>
+        <p class="faq-a">Ya. Untuk WhatsApp memakai WhatsApp Business Cloud API resmi dari Meta; AI memakai API resmi (Google Gemini/OpenAI), bukan bot ilegal atau celah aplikasi.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Apakah nomor WA berisiko diblokir?</p>
+        <p class="faq-a">Karena memakai API resmi Meta dan membalas hanya pesan masuk dengan bahasa sopan, risikonya jauh lebih kecil dibanding bot tidak resmi. Tetap dilarang spam keluar massal.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Bagaimana keamanan data?</p>
+        <p class="faq-a">Kami tidak meminta password akun Anda. Kunci API disimpan di server (environment variables), bukan di HP/aplikasi. Data klien dipisahkan dan tidak dijual.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Bagaimana kalau AI salah jawab?</p>
+        <p class="faq-a">Bot dibatasi hanya menjawab dari FAQ yang Anda berikan. Di luar itu, bot akan menjawab: "Terima kasih, saya sambungkan ke admin kami." Anda juga bisa mengubah FAQ kapan saja.</p>
+      </div>
+    </section>
+
+    <!-- 8. FORM 3 KOLOM DENGAN LABEL JELAS -->
+    <section class="card" id="kontak">
+      <h2>Minta Demo / Pilot 7 Hari</h2>
+      <form id="leadForm" novalidate>
+        <label for="nama">Nama bisnis</label>
+        <input id="nama" type="text" maxlength="60" placeholder="Contoh: Klinik Sehat" autocomplete="organization" required />
+
+        <label for="wa">Nomor WhatsApp aktif</label>
+        <input id="wa" type="tel" maxlength="20" placeholder="08xxxxxxxxxx" inputmode="numeric" autocomplete="tel" required />
+
+        <label for="note">Kebutuhan singkat</label>
+        <textarea id="note" maxlength="200" placeholder="Contoh: banyak chat malam hari, admin kewalahan"></textarea>
+
+        <button id="btnWA" class="btn btn-accent" type="submit">Hubungi via WhatsApp</button>
+      </form>
+      <p>Dengan mengirim, Anda menyetujui <a href="#privasi">Kebijakan Privasi</a> di bawah.</p>
+    </section>
+
+    <!-- 9. IDENTITAS & PRIVASI -->
+    <section class="card" id="privasi">
+      <h2>Identitas & Kebijakan Privasi</h2>
+      <p>Layanan ini dikelola oleh <strong>BalasCepat AI</strong> (usaha perorangan). Kontak resmi: <a href="https://wa.me/6288287200697" target="_blank" rel="noopener noreferrer">WhatsApp 0882-8720-0697</a>.</p>
+      <p>Data yang dikirim melalui form (nama bisnis, nomor WA, kebutuhan) hanya digunakan untuk menghubungi Anda terkait demo/pilot dan tidak dijual ke pihak ketiga. Anda dapat meminta penghapusan data kapan saja melalui kontak di atas.</p>
     </section>
   </main>
+
+  <footer>
+    <p>© 2026 BalasCepat AI • <a href="#privasi">Privasi</a> • <a href="#faq">FAQ</a></p>
+  </footer>
+
   <script src="./app.js" defer></script>
 </body>
 </html>
