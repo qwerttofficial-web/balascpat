@@ -13,7 +13,7 @@
     { k: ['order', 'pesan', 'beli', 'cara'], a: 'Isi form di bawah, kami bantu setup 3-7 hari kerja.' }
   ];
 
-  function balas(t) {
+  function balasOffline(t) {
     var s = t.toLowerCase();
     for (var i = 0; i < FAQ.length; i++) {
       for (var j = 0; j < FAQ[i].k.length; j++) {
@@ -33,15 +33,36 @@
     c.scrollTop = c.scrollHeight;
   }
 
+  async function balasAI(t) {
+    try {
+      var res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: t })
+      });
+      if (!res.ok) return balasOffline(t);
+      var data = await res.json();
+      if (data && typeof data.reply === 'string' && data.reply.trim()) {
+        return data.reply.trim().slice(0, 500);
+      }
+      return balasOffline(t);
+    } catch (e) {
+      return balasOffline(t);
+    }
+  }
+
   var btnKirim = document.getElementById('btnKirim');
   var inputQ = document.getElementById('q');
   if (btnKirim && inputQ) {
-    var kirim = function () {
+    var kirim = async function () {
       var t = (inputQ.value || '').trim().slice(0, 200);
       if (!t) return;
       appendMsg('user', t);
-      appendMsg('bot', balas(t));
       inputQ.value = '';
+      btnKirim.disabled = true;
+      var r = await balasAI(t);
+      appendMsg('bot', r);
+      btnKirim.disabled = false;
     };
     btnKirim.addEventListener('click', kirim);
     inputQ.addEventListener('keydown', function (e) {
